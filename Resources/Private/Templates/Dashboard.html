@@ -13,6 +13,19 @@
 <f:if condition="{overdue}"><p class="alert alert-warning">{t.overdueWarning} ({warnAfter} min)</p></f:if>
 <f:if condition="{notice}"><p class="alert alert-info">{notice}</p></f:if>
 <f:if condition="{invalid}"><p class="alert alert-danger">{t.invalid}</p></f:if>
+<f:if condition="{tab} == 'setup'">
+<section class="ip-box ip-setup">
+<header><h2>{t.welcome}</h2><a class="btn btn-primary" href="{siteUrl}">{t.openSites} →</a></header>
+<p>{t.intro}</p>
+<ol><f:for each="{steps}" as="step">
+<li><div><strong>{step.title}</strong><f:if condition="{step.hint}"><p>{step.hint}</p></f:if></div>
+<div class="ip-result ip-{step.color}">{step.value}<f:if condition="{step.date}"><small>{step.date}</small></f:if></div></li>
+</f:for></ol>
+<a class="btn btn-default" href="{diagnosticsUrl}">{t.goDiagnostics} →</a>
+<p>{t.runHint}</p><pre><code>{previewCommand}</code></pre>
+<p class="alert alert-info">{t.liveHint}</p>
+</section>
+</f:if>
 <f:if condition="{tab} == 'dashboard'">
 <div class="ip-stats">
 <a class="ip-box" href="{queueUrl}"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></i><div>{t.queue}<strong>{queueCount}</strong></div></a>
@@ -80,7 +93,20 @@
 <p class="ip-hint">{t.checkNote}</p>
 </f:if>
 <p class="ip-hint">{t.runNote}</p>
-</section><section class="ip-box"><f:render section="Settings" arguments="{_all}" /></section></div></f:if>
+</section><section class="ip-box"><f:render section="Settings" arguments="{_all}" /></section></div>
+<section class="ip-box ip-news">
+<header><h2>{t.newsTitle} {news.version}</h2><span class="ip-tag">{t.optional}</span></header>
+<dl><f:for each="{news.options}" as="option"><div><dt>{option.name}</dt><dd>{option.value}</dd></div></f:for></dl>
+<f:if condition="{news.rows}"><f:then>
+<header><h2>{t.newsPreview}</h2><strong>{t.routed} · {news.routed} / {news.total}</strong></header>
+<p>{t.previewHelp}</p>
+<f:if condition="{news.lists}"><strong>{t.listUrls}</strong><f:for each="{news.lists}" as="link"><p><a href="{link}" target="_blank" rel="noopener noreferrer">{link} ↗</a></p></f:for></f:if>
+<div class="ip-scroll"><table><thead><tr><th>UID</th><th>{t.article}</th><th>{t.detailPage}</th></tr></thead>
+<tbody><f:for each="{news.rows}" as="record"><tr><td>{record.uid}</td><td>{record.title}</td><td>
+<f:if condition="{record.url}"><f:then><a href="{record.url}" target="_blank" rel="noopener noreferrer">{record.url} ↗</a></f:then><f:else>{record.reason}</f:else></f:if>
+</td></tr></f:for></tbody></table></div>
+</f:then><f:else><p class="ip-hint">{news.message}</p></f:else></f:if>
+</section></f:if>
 <nav class="ip-links"><f:if condition="{prev}"><a href="{prev}">← {t.previous}</a></f:if><f:if condition="{next}"><a href="{next}">{t.next} →</a></f:if></nav>
 </f:then><f:else>{t.nosite}</f:else></f:if>
 </div></f:section>

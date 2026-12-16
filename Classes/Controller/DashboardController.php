@@ -5,7 +5,7 @@ namespace RS\IndexPulse\Controller;
 
 use Psr\Http\Message\{ResponseInterface, ServerRequestInterface};
 use RS\IndexPulse\Domain\Repository\QueueRepository;
-use RS\IndexPulse\Service\{DashboardData, QueueService};
+use RS\IndexPulse\Service\{DashboardData, QueueService, SetupOverview};
 use RS\IndexPulse\Service\Diagnostics;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
@@ -14,7 +14,7 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 
 final readonly class DashboardController
 {
-    private const TABS = ['dashboard', 'queue', 'history', 'submit', 'diagnostics'];
+    private const TABS = ['dashboard', 'queue', 'history', 'submit', 'diagnostics', 'setup'];
     private const STATES = ['ready', 'waiting', 'leased', 'failed'];
 
     public function __construct(
@@ -25,6 +25,7 @@ final readonly class DashboardController
         private QueueRepository $repository,
         private QueueService $queue,
         private Diagnostics $diagnostics,
+        private SetupOverview $overview,
     ) {}
 
     private function link(array $params): string
@@ -37,7 +38,7 @@ final readonly class DashboardController
         $view = $this->templates->create($request);
         $view->setTitle('IndexPulse');
         $labels = [];
-        foreach (explode(' ', 'dashboard queue history submit diagnostics ready waiting leased failed received pending errors test all status settings auto delay size retries key open empty hint days on off next previous remove retry add input help invalid saved stale confirm due attempts source duration nosite enabled paths chartNote manual disabled nositeQueue queueEnabled minute minutes actions noResponse noResults allTime batchHint testMode keyGenerated keyReady notAvailable anonymous validKey mismatch protectedKey missingFile redirected unreachable requestFailed noClient unsupportedHost noAddress notChecked checkNow checkNote previewRun liveRun completed runFailed noRun runNote dateFormat dueFormat timeZone invalidZone overdueWarning') as $id) {
+        foreach (explode(' ', 'dashboard queue history submit diagnostics ready waiting leased failed received pending errors test all status settings auto delay size retries key open empty hint days on off next previous remove retry add input help invalid saved stale confirm due attempts source duration nosite enabled paths chartNote manual disabled nositeQueue queueEnabled minute minutes actions noResponse noResults allTime batchHint testMode keyGenerated keyReady notAvailable anonymous validKey mismatch protectedKey missingFile redirected unreachable requestFailed noClient unsupportedHost noAddress notChecked checkNow checkNote previewRun liveRun completed runFailed noRun runNote dateFormat dueFormat timeZone invalidZone overdueWarning setup welcome intro openSites installed setName setHint setUnknown enableHint autoHint keyHint runHint liveHint newsTitle optional newsMissing newsOff newsHelp storage detailPage listPage notifyList checkPid needAuto newsEmpty newsSchema notEligible routeMissing routeError newsPreview previewHelp routed article listUrls goDiagnostics') as $id) {
             $labels[$id] = $GLOBALS['LANG']->sL('LLL:EXT:index_pulse/Resources/Private/Language/module.xlf:' . $id);
         }
         $view->assign('t', $labels);
@@ -54,7 +55,8 @@ final readonly class DashboardController
         }
         $site = $sites[(string)($q['ipSite'] ?? '')] ?? reset($sites);
         $id = $site->getIdentifier();
-        $tab = in_array($q['tab'] ?? '', self::TABS, true) ? $q['tab'] : 'dashboard';
+        $enabled = $site->getSettings()->get('indexPulse.enabled', false) === true;
+        $tab = in_array($q['tab'] ?? '', self::TABS, true) ? $q['tab'] : ($enabled ? 'dashboard' : 'setup');
         $filter = in_array($q['stage'] ?? '', self::STATES, true) ? $q['stage'] : '';
         $days = in_array((int)($q['days'] ?? 0), [7, 30, 90], true) ? (int)$q['days'] : 30;
         $page = max(0, min(100000, (int)($q['p'] ?? 0)));
@@ -67,7 +69,6 @@ final readonly class DashboardController
             $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey']);
         $settings = $site->getSettings();
         $dry = $settings->get('indexPulse.dryRun', true) !== false;
-        $enabled = $settings->get('indexPulse.enabled', false) === true;
         $queueEnabled = $settings->get('indexPulse.queue.enabled', true) === true;
         $active = $enabled && $queueEnabled;
         $configuredZone = trim((string)$settings->get('indexPulse.timeZone', ''));
@@ -80,7 +81,7 @@ final readonly class DashboardController
         }
         $zoneName = $zone->getName();
         $warnAfter = (int)$settings->get('indexPulse.queue.warnAfterMinutes', 15);
-        $overdue = $active && !$dry && $warnAfter > 0 && Diagnostics::overdue(
+        $overdue = $tab !== 'setup' && $active && !$dry && $warnAfter > 0 && Diagnostics::overdue(
             $this->data->oldestReady($id), $this->diagnostics->lastLive($id), $warnAfter, time()
         );
         $notice = in_array($q['notice'] ?? '', ['saved', 'stale'], true) ? $labels[$q['notice']] : '';
@@ -161,8 +162,41 @@ final readonly class DashboardController
         $uri = $site->getBase();
         $host = $uri->getHost() ?: (string)$uri;
         $example = rtrim((string)$uri, '/') . '/';
-        $keyUrl = $tab === 'diagnostics' ? $this->diagnostics->keyUrl($site) : '';
-        $checks = $tab === 'diagnostics' ? $this->diagnostics->report($site, $keyUrl, $labels, $zone) : [];
+        $showChecks = in_array($tab, ['diagnostics', 'setup'], true);
+        $keyUrl = $showChecks ? $this->diagnostics->keyUrl($site) : '';
+        $checks = $showChecks ? $this->diagnostics->report($site, $keyUrl, $labels, $zone) : [];
+        if ($tab === 'setup') {
+            $direct = in_array('itypo/index-pulse', $site->getSets(), true);
+            $automatic = $active && $settings->get('indexPulse.automatic', false) === true;
+            $hasNews = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::isLoaded('news');
+            $newsEnabled = $hasNews && $settings->get('indexPulse.news.enabled', false) === true;
+            $steps = [
+                ['title' => $labels['installed'], 'color' => 'green', 'value' => $labels['keyReady']],
+                ['title' => $labels['setName'], 'color' => $direct ? 'green' : 'gray',
+                    'value' => $direct ? 'itypo/index-pulse' : $labels['setUnknown'], 'hint' => $labels['setHint']],
+                ['title' => 'IndexPulse', 'color' => $enabled ? 'green' : 'gray',
+                    'value' => $labels[$enabled ? 'on' : 'off'], 'hint' => $labels['enableHint']],
+                ['title' => $labels['queueEnabled'], 'color' => $active ? 'green' : 'gray',
+                    'value' => $labels[$active ? 'on' : 'off']],
+                ['title' => $labels['auto'], 'color' => $automatic ? 'green' : 'gray',
+                    'value' => $labels[$automatic ? 'on' : 'off'], 'hint' => $labels['autoHint']],
+            ];
+            foreach ($checks as $check) {
+                $steps[] = $check + ['hint' => $check['title'] === $labels['anonymous'] ? $labels['keyHint'] : ''];
+            }
+            $steps[] = ['title' => $labels['newsTitle'] . ' · ' . $labels['optional'],
+                'color' => $newsEnabled ? 'green' : 'gray', 'value' => $labels[$newsEnabled ? 'on' : 'off'],
+                'hint' => $labels[$hasNews ? 'newsHelp' : 'newsMissing']];
+            $siteUrl = (string)$this->uris->buildUriFromRoute('site_configuration');
+            $diagnosticsUrl = $this->link(['ipSite' => $id, 'tab' => 'diagnostics']);
+            $previewCommand = 'vendor/bin/typo3 indexpulse:queue:process ' . escapeshellarg($id) . ' --dry-run';
+            $view->assignMultiple(compact('id', 'host', 'tab', 'tabs', 'choices', 'steps', 'active', 'dry',
+                'siteUrl', 'diagnosticsUrl', 'previewCommand', 'zoneError'));
+            return $view->renderResponse('Dashboard');
+        }
+        $news = $tab === 'diagnostics'
+            ? $this->overview->news($site, $labels, $active && $settings->get('indexPulse.automatic', false) === true)
+            : [];
         $limit = $tab === 'dashboard' ? 5 : 20;
         $rows = match ($tab) {
             'dashboard' => $this->data->queue($id, '', 0, $limit),
@@ -191,7 +225,7 @@ final readonly class DashboardController
         $chart = $tab === 'dashboard' ? $this->data->chart($id, $days, $zone) : [];
         $queueCount = array_sum($this->repository->counts($id));
         $queueUrl = $this->link(['ipSite' => $id, 'tab' => 'queue']);
-        $view->assignMultiple(compact('zoneName', 'zoneError', 'warnAfter', 'overdue', 'historyLinks', 'resultFilters', 'ranges', 'host', 'example', 'id', 'uri', 'tab', 'tabs', 'choices', 'filters', 'periods', 'days',
+        $view->assignMultiple(compact('news', 'zoneName', 'zoneError', 'warnAfter', 'overdue', 'historyLinks', 'resultFilters', 'ranges', 'host', 'example', 'id', 'uri', 'tab', 'tabs', 'choices', 'filters', 'periods', 'days',
             'active', 'dry', 'options', 'checks', 'keyUrl', 'rows', 'next', 'prev', 'chart', 'queueCount', 'queueUrl',
             'action', 'token', 'notice', 'invalid', 'input'));
         return $view->renderResponse('Dashboard');

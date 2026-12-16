@@ -17,7 +17,7 @@ final readonly class ChangeTarget
             ->select(['*'], $table, ['uid' => $uid])->fetchAssociative() ?: [];
     }
 
-    public function resolve(string $table, int $uid): ?array
+    public function resolve(string $table, int $uid, ?int $pageLanguage = null): ?array
     {
         if ($uid < 1 || !in_array($table, ['pages', 'tt_content'], true)) {
             return null;
@@ -33,6 +33,10 @@ final readonly class ChangeTarget
         }
         $pageId = $table === 'tt_content' ? (int)$row['pid']
             : ($language === 0 ? $uid : (int)$row['l10n_parent']);
+        if ($pageLanguage !== null) {
+            $pageId = $uid;
+            $language = $pageLanguage;
+        }
         if ($pageId < 1) {
             return null;
         }
@@ -56,7 +60,7 @@ final readonly class ChangeTarget
             return null;
         }
         if ($language > 0) {
-            $translated = $table === 'pages' ? $row : $this->pool->getConnectionForTable('pages')
+            $translated = $table === 'pages' && $pageLanguage === null ? $row : $this->pool->getConnectionForTable('pages')
                 ->select(['*'], 'pages', [
                     'l10n_parent' => $pageId, 'sys_language_uid' => $language,
                     'deleted' => 0, 't3ver_wsid' => 0,

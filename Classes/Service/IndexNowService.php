@@ -22,13 +22,7 @@ final readonly class IndexNowService
         if ($settings->get('indexPulse.enabled', false) !== true) {
             throw new \InvalidArgumentException('IndexPulse is disabled for this site.');
         }
-        $base = $site->getBase();
-        $origin = $base->getScheme() . '://' . $base->getAuthority();
-        if (!$base->getHost() || $base->getUserInfo() !== '' || $base->getPort() !== null
-            || !in_array($base->getScheme(), ['http', 'https'], true)
-            || !in_array((string)$base, [$origin, $origin . '/'], true)) {
-            throw new \InvalidArgumentException('An absolute domain root site base is required.');
-        }
+        $origin = self::origin($site);
         $urls = self::validateUrls($origin, $urls);
         if ($dryRun || $settings->get('indexPulse.dryRun', true) !== false) {
             return new SubmissionResult($urls, null);
@@ -39,7 +33,7 @@ final readonly class IndexNowService
             throw new \InvalidArgumentException('Timeout must be between 1 and 60 seconds.');
         }
         $payload = [
-            'host' => $base->getHost(),
+            'host' => $site->getBase()->getHost(),
             'key' => $key,
             'keyLocation' => $origin . '/' . $key . '.txt',
             'urlList' => $urls,
@@ -55,6 +49,18 @@ final readonly class IndexNowService
             $this->history->record($site->getIdentifier(), $channel, $result, (int)((hrtime(true) - $start) / 1000000));
         }
         return $result;
+    }
+
+    public static function origin(Site $site): string
+    {
+        $base = $site->getBase();
+        $origin = $base->getScheme() . '://' . $base->getAuthority();
+        if (!$base->getHost() || $base->getUserInfo() !== '' || $base->getPort() !== null
+            || !in_array($base->getScheme(), ['http', 'https'], true)
+            || !in_array((string)$base, [$origin, $origin . '/'], true)) {
+            throw new \InvalidArgumentException('An absolute domain root site base is required.');
+        }
+        return $origin;
     }
 
     public static function validateUrls(string $origin, array $urls): array

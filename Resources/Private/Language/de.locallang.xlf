@@ -10,5 +10,10 @@
     <unit id="queue.maxRetries"><segment><source>Maximum retries</source><target>Maximale Wiederholungen</target></segment></unit>
     <unit id="queue.retryDelay"><segment><source>Retry delay in seconds</source><target>Wartezeit vor Wiederholung in Sekunden</target></segment></unit>
     <unit id="automatic"><segment><source>Automatically queue page and content changes</source><target>Änderungen an Seiten und Inhalten automatisch einreihen</target></segment></unit>
+    <unit id="news.enabled"><segment><source>Enable EXT:news notifications</source><target>EXT:news-Meldungen aktivieren</target></segment></unit>
+    <unit id="news.detailPid"><segment><source>News detail page ID</source><target>UID der News-Detailseite</target></segment></unit>
+    <unit id="news.listPid"><segment><source>News list page ID</source><target>UID der News-Liste</target></segment></unit>
+    <unit id="news.storagePids"><segment><source>News storage page IDs (comma-separated)</source><target>News-Ordner (UIDs durch Kommas getrennt)</target></segment></unit>
+    <unit id="news.notifyListPage"><segment><source>Notify news list on changes</source><target>News-Liste bei Änderungen melden</target></segment></unit>
   </file>
 </xliff>

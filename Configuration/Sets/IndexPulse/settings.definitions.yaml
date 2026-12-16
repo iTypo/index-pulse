@@ -57,3 +57,28 @@ settings:
     category: IndexPulse
     type: int
     default: 15
+  indexPulse.news.enabled:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:news.enabled'
+    category: IndexPulse
+    type: bool
+    default: false
+  indexPulse.news.detailPid:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:news.detailPid'
+    category: IndexPulse
+    type: int
+    default: 0
+  indexPulse.news.listPid:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:news.listPid'
+    category: IndexPulse
+    type: int
+    default: 0
+  indexPulse.news.storagePids:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:news.storagePids'
+    category: IndexPulse
+    type: string
+    default: ''
+  indexPulse.news.notifyListPage:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:news.notifyListPage'
+    category: IndexPulse
+    type: bool
+    default: true

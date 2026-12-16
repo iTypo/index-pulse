@@ -50,8 +50,9 @@ final readonly class SubmissionLog
 
     public function recent(string $site, int $limit): array
     {
-        return $this->pool->getConnectionForTable(self::TABLE)->fetchAllAssociative(
-            'SELECT * FROM tx_indexpulse_log WHERE site_id = ? ORDER BY submitted_at DESC, uid DESC LIMIT '
+        $db = $this->pool->getConnectionForTable(self::TABLE);
+        return $db->fetchAllAssociative(
+            'SELECT * FROM tx_indexpulse_log WHERE ' . SiteScope::predicate($db) . ' ORDER BY submitted_at DESC, uid DESC LIMIT '
             . max(1, min(100, $limit)), [$site]
         );
     }
@@ -61,8 +62,9 @@ final readonly class SubmissionLog
         if ($days < 1 || $days > 3650) {
             throw new \InvalidArgumentException('Retention must be between 1 and 3650 days.');
         }
-        return (int)$this->pool->getConnectionForTable(self::TABLE)->executeStatement(
-            'DELETE FROM tx_indexpulse_log WHERE site_id = ? AND submitted_at < ?',
+        $db = $this->pool->getConnectionForTable(self::TABLE);
+        return (int)$db->executeStatement(
+            'DELETE FROM tx_indexpulse_log WHERE ' . SiteScope::predicate($db) . ' AND submitted_at < ?',
             [$site, time() - $days * 86400]
         );
     }

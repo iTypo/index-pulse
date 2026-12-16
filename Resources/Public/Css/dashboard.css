@@ -64,3 +64,19 @@
 .ip .ip-result.ip-green::before {background:#159568}
 .ip .ip-result.ip-red::before {background:#d94453}
 .ip .ip-check-actions {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+
+.ip-setup ol {padding:0;counter-reset:ip-step}
+.ip-setup ol li {display:grid;grid-template-columns:30px minmax(0,1fr) minmax(155px,28%);align-items:start;gap:12px;padding:14px 0;border-top:1px solid var(--edge);counter-increment:ip-step}
+.ip-setup ol li:before {content:counter(ip-step);background:var(--soft);border-radius:50%;text-align:center;line-height:28px;font-weight:600}
+.ip-setup li p {margin:3px 0 0;max-width:76ch}
+.ip-setup .ip-result {text-align:end;font-weight:600;overflow-wrap:anywhere}
+.ip-setup small {display:block;font-weight:400}
+.ip-setup pre {padding:12px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.ip-setup a + p,.ip-news dl + header {margin-top:20px}
+.ip-news a {overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.ip .ip-news .ip-scroll :is(th,td) {text-align:start;white-space:normal}
+.ip .ip-news .ip-scroll :is(th,td):first-child {width:64px;min-width:50px}
+@media (max-width:680px) {
+  .ip-setup ol li {grid-template-columns:30px minmax(0,1fr)}
+  .ip-setup .ip-result {grid-column:2;text-align:start}
+}

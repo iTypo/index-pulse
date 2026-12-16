@@ -70,3 +70,12 @@ jobs:
 
       - name: Test time zones and queue warnings
         run: php Tests/time.php
+
+      - name: Test optional news integration
+        run: php Tests/news.php
+
+      - name: Test setup helpers
+        run: php Tests/setup.php
+
+      - name: Test change tracking and routing failures
+        run: php Tests/hook.php

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace RS\IndexPulse\Service;
 
+use RS\IndexPulse\Domain\Repository\SiteScope;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 
 final readonly class DashboardData
@@ -37,14 +38,15 @@ final readonly class DashboardData
         $now = time();
         $state = "CASE WHEN failed = 1 THEN 'failed' WHEN lease_until > $now THEN 'leased'
             WHEN due_at > $now THEN 'waiting' ELSE 'ready' END";
+        $db = $this->pool->getConnectionForTable('tx_indexpulse_queue');
         $sql = "SELECT uid,revision,target_url,due_at,attempts,last_http,$state AS stage
-            FROM tx_indexpulse_queue WHERE site_id = ?";
+            FROM tx_indexpulse_queue WHERE " . SiteScope::predicate($db);
         $params = [$site];
         if ($filter !== '') {
             $sql .= " AND ($state) = ?";
             $params[] = $filter;
         }
-        $rows = $this->pool->getConnectionForTable('tx_indexpulse_queue')->fetchAllAssociative(
+        $rows = $db->fetchAllAssociative(
             $sql . ' ORDER BY due_at DESC,uid DESC LIMIT ' . ($limit + 1) . ' OFFSET ' . ($page * $limit), $params
         );
         foreach ($rows as &$row) {
@@ -72,8 +74,9 @@ final readonly class DashboardData
     public function oldestReady(string $site): ?int
     {
         $now = time();
-        $due = $this->pool->getConnectionForTable('tx_indexpulse_queue')->fetchOne(
-            'SELECT MIN(due_at) FROM tx_indexpulse_queue WHERE site_id = ? AND failed = 0 AND lease_until <= ? AND due_at <= ?',
+        $db = $this->pool->getConnectionForTable('tx_indexpulse_queue');
+        $due = $db->fetchOne(
+            'SELECT MIN(due_at) FROM tx_indexpulse_queue WHERE ' . SiteScope::predicate($db) . ' AND failed = 0 AND lease_until <= ? AND due_at <= ?',
             [$site, $now, $now]
         );
         return is_numeric($due) ? (int)$due : null;
@@ -81,13 +84,14 @@ final readonly class DashboardData
 
     public function history(string $site, int $page, int $limit, string $result = '', int $days = 0, ?\DateTimeZone $zone = null): array
     {
-        $sql = 'SELECT * FROM tx_indexpulse_log WHERE site_id = ?' . self::historyCondition($result);
+        $db = $this->pool->getConnectionForTable('tx_indexpulse_log');
+        $sql = 'SELECT * FROM tx_indexpulse_log WHERE ' . SiteScope::predicate($db) . self::historyCondition($result);
         $params = [$site];
         if ($days > 0) {
             $sql .= ' AND submitted_at >= ?';
             $params[] = self::periodStart($days, $zone);
         }
-        $rows = $this->pool->getConnectionForTable('tx_indexpulse_log')->fetchAllAssociative(
+        $rows = $db->fetchAllAssociative(
             $sql . ' ORDER BY submitted_at DESC,uid DESC LIMIT ' . ($limit + 1) . ' OFFSET ' . ($page * $limit),
             $params
         );
@@ -101,8 +105,8 @@ final readonly class DashboardData
     {
         $db = $this->pool->getConnectionForTable('tx_indexpulse_queue');
         $where = ['site_id' => $site, 'uid' => $uid, 'revision' => $revision];
-        $row = $db->select(['lease_until'], 'tx_indexpulse_queue', $where)->fetchAssociative();
-        if (!$row || (int)$row['lease_until'] > time()) {
+        $row = $db->select(['site_id', 'lease_until'], 'tx_indexpulse_queue', $where)->fetchAssociative();
+        if (!$row || $row['site_id'] !== $site || (int)$row['lease_until'] > time()) {
             return false;
         }
         return 1 === ($remove ? $db->delete('tx_indexpulse_queue', $where)
@@ -115,8 +119,9 @@ final readonly class DashboardData
     public function chart(string $site, int $days, ?\DateTimeZone $zone = null): array
     {
         $start = self::periodStart($days, $zone);
-        $rows = $this->pool->getConnectionForTable('tx_indexpulse_log')->executeQuery(
-            'SELECT submitted_at,url_count,http_status FROM tx_indexpulse_log WHERE site_id = ? AND submitted_at >= ?',
+        $db = $this->pool->getConnectionForTable('tx_indexpulse_log');
+        $rows = $db->executeQuery(
+            'SELECT submitted_at,url_count,http_status FROM tx_indexpulse_log WHERE ' . SiteScope::predicate($db) . ' AND submitted_at >= ?',
             [$site, $start]
         );
         return self::aggregate($rows->iterateAssociative(), $start, $days, $zone);

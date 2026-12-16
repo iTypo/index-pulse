@@ -48,11 +48,12 @@ final readonly class QueueRepository
     {
         $db = $this->db();
         $rows = $db->fetchAllAssociative(
-            'SELECT * FROM tx_indexpulse_queue WHERE site_id = ? AND failed = 0 AND lease_until <= ?'
+            'SELECT * FROM tx_indexpulse_queue WHERE ' . SiteScope::predicate($db) . ' AND failed = 0 AND lease_until <= ?'
             . ($preview ? '' : ' AND due_at <= ?')
             . ' ORDER BY due_at, uid LIMIT ' . max(1, min(10000, $limit)),
             $preview ? [$site, $now] : [$site, $now, $now]
         );
+        $rows = array_values(array_filter($rows, static fn(array $row): bool => $row['site_id'] === $site));
         if ($preview) {
             return $rows;
         }
@@ -60,7 +61,7 @@ final readonly class QueueRepository
         foreach ($rows as $row) {
             $token = bin2hex(random_bytes(16));
             if ($db->update(self::TABLE, ['revision' => $token, 'lease_until' => time() + 300],
-                ['uid' => (int)$row['uid'], 'revision' => $row['revision']]) === 1) {
+                ['site_id' => $row['site_id'], 'uid' => (int)$row['uid'], 'revision' => $row['revision']]) === 1) {
                 $row['revision'] = $token;
                 $claimed[] = $row;
             }
@@ -70,7 +71,7 @@ final readonly class QueueRepository
 
     public function finish(array $row, ?array $changes): void
     {
-        $where = ['uid' => (int)$row['uid'], 'revision' => $row['revision']];
+        $where = ['site_id' => $row['site_id'], 'uid' => (int)$row['uid'], 'revision' => $row['revision']];
         if ($changes === null) {
             $this->db()->delete(self::TABLE, $where);
         } else {
@@ -84,9 +85,10 @@ final readonly class QueueRepository
     {
         $now = time();
         $counts = ['ready' => 0, 'waiting' => 0, 'leased' => 0, 'failed' => 0];
+        $scope = SiteScope::predicate($this->db());
         $sql = "SELECT CASE WHEN failed = 1 THEN 'failed' WHEN lease_until > ? THEN 'leased'
                 WHEN due_at > ? THEN 'waiting' ELSE 'ready' END AS bucket, COUNT(*) AS amount
-                FROM tx_indexpulse_queue WHERE site_id = ? GROUP BY 1";
+                FROM tx_indexpulse_queue WHERE $scope GROUP BY 1";
         foreach ($this->db()->fetchAllAssociative($sql, [$now, $now, $site]) as $row) {
             $counts[$row['bucket']] = (int)$row['amount'];
         }
