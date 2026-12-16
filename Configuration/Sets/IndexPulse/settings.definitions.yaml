@@ -7,3 +7,13 @@ settings:
     category: IndexPulse
     type: bool
     default: false
+  indexPulse.dryRun:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:dryRun'
+    category: IndexPulse
+    type: bool
+    default: true
+  indexPulse.timeout:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:timeout'
+    category: IndexPulse
+    type: int
+    default: 10

@@ -2,5 +2,7 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
   <file id="index_pulse">
     <unit id="enabled"><segment><source>Enable IndexPulse for this site</source><target>IndexPulse für diese Website aktivieren</target></segment></unit>
+    <unit id="dryRun"><segment><source>Test mode (no transmission)</source><target>Testmodus (kein Versand)</target></segment></unit>
+    <unit id="timeout"><segment><source>HTTP timeout in seconds (1–60)</source><target>HTTP-Zeitlimit in Sekunden (1–60)</target></segment></unit>
   </file>
 </xliff>

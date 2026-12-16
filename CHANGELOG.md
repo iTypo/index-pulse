@@ -20,3 +20,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - English and German language files.
 - Initial key generation test.
 - GitHub Actions workflow.
+- IndexNow API client using TYPO3 RequestFactory.
+- Manual URL submission via CLI.
+- Batch submission support for up to 10,000 URLs.
+- Site-specific dry-run mode enabled by default.
+- Configurable HTTP timeout.
+- URL validation and duplicate removal.
+- Structured API response handling.
+- Automated submission validation tests.

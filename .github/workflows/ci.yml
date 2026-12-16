@@ -46,3 +46,6 @@ jobs:
 
       - name: Test IndexNow key generation
         run: php Tests/key.php
+
+      - name: Test IndexNow submission validation
+        run: php Tests/submission.php
