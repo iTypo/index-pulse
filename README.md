@@ -15,10 +15,13 @@ updated and deleted URLs using the IndexNow protocol.
 
 IndexPulse is currently under active development.
 
-The current alpha version provides the configuration foundation,
-automatic key generation and a key verification endpoint.
+
 
 Manual URL submission is available via CLI. Automatic change detection and queue processing are available.
+
+This alpha supports manual submissions and automatic queueing of page
+and content changes. Start with dry-run mode enabled. Before going live,
+review queued URLs and verify that the key file is publicly accessible.
 
 ## Features
 
@@ -44,16 +47,17 @@ Manual URL submission is available via CLI. Automatic change detection and queue
 - Automatic retries and error handling
 - Queue management via CLI
 - English and German translations
+- Site selection and per-site queue management in the TYPO3 backend
+- Submission history and dashboard charts for 7, 30 and 90 days
+- Manual URL entry and import of pasted XML sitemap content
+- Key file diagnostics and overdue queue warnings
+- Configurable display time zone and localized timestamps
 
 ### Planned
 
 - Optional EXT:news integration
 - Multisite and multidomain support
 - Multilingual URL handling
-- Backend dashboard
-- Submission history
-- XML sitemap submission
-- CLI commands
 - Optional TYPO3 Scheduler integration
 
 ## Requirements
@@ -206,3 +210,68 @@ Replace the PHP executable, project path and site identifier
 with the appropriate values for your installation.
 
 The TYPO3 Scheduler extension is not required.
+
+## Backend module
+
+Open **Sites → IndexPulse** as a TYPO3 administrator. Select the site
+before adding URLs or changing queue entries.
+
+| Tab | What you can do |
+| --- | --- |
+| Dashboard | Review queue size and URL attempts. Select a metric to inspect matching records. |
+| Queue | Filter by state, mark waiting or failed entries as ready, or remove entries. |
+| Submission history | Review individual requests, response times, HTTP status and URL paths. |
+| Submit URLs | Enqueue absolute URLs or paste an XML sitemap with a `urlset` root. |
+| Diagnostics | Check the key file and compare the latest preview and live queue runs. |
+
+The queue count is a current snapshot. The other dashboard metrics count
+URL attempts during the selected period, including retries. Each history
+row represents one request, which can contain multiple URLs. HTTP 200
+indicates receipt. HTTP 202 means key verification is pending. Neither
+response guarantees indexing.
+
+### Safe rollout
+
+1. Enable IndexPulse for a site with an absolute domain-root base URL.
+2. Keep `indexPulse.dryRun` enabled. Add a URL and preview the queue.
+3. In Diagnostics, check the key file. The optional server-side check uses
+   PHP cURL and DNS functions, sends no credentials and follows no redirects.
+   A successful local check cannot confirm access from IndexNow.
+4. Remove any test entries before disabling dry-run mode. Existing queued
+   entries remain eligible for processing when live mode is enabled.
+5. Schedule the queue processor separately for each site.
+
+The backend accepts up to 10,000 unique URLs and 2 MB of input. Paste the
+XML itself, not a sitemap URL or sitemap index. URLs must match the site
+scheme and host. Backend submissions enter the queue even in test mode.
+
+### Monitoring and local time
+
+| Site setting | Default | Purpose |
+| --- | --- | --- |
+| `indexPulse.timeZone` | System default | Time zone for backend timestamps, chart days and history filters |
+| `indexPulse.queue.warnAfterMinutes` | 15 | Warn about overdue work without a recent live run. Set to 0 to disable. |
+
+Example site settings for Central European time:
+
+    indexPulse.timeZone: Europe/Berlin
+    indexPulse.queue.warnAfterMinutes: 15
+
+A queue run timestamp records command completion, including manual and
+empty runs. A preview updates its own timestamp without creating submission
+history. The overdue warning is suppressed in dry-run mode.
+
+### Submission history CLI
+
+Replace `mysite` with the TYPO3 site identifier. CLI timestamps use UTC.
+
+    vendor/bin/typo3 indexpulse:log mysite
+    vendor/bin/typo3 indexpulse:log mysite --limit=50 --paths
+
+History stores paths without query strings. The queue retains full URLs
+while processing is pending. Avoid submitting URLs containing secrets.
+
+The following command permanently removes history older than 90 days
+for the selected site. It leaves queue entries unchanged.
+
+    vendor/bin/typo3 indexpulse:log mysite --prune-days=90

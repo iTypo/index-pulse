@@ -58,3 +58,15 @@ jobs:
 
       - name: Check extension configuration
         run: php -l ext_localconf.php
+
+      - name: Test submission history
+        run: php Tests/history.php
+
+      - name: Test dashboard data and sitemap parsing
+        run: php Tests/dashboard.php
+
+      - name: Test key file diagnostics
+        run: php Tests/diagnostics.php
+
+      - name: Test time zones and queue warnings
+        run: php Tests/time.php

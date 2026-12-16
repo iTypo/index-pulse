@@ -41,3 +41,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - Page visibility and access restriction checks.
 - Workspace filtering.
 - Queue and visibility tests.
+- Administrator dashboard with site selection and 7, 30 and 90-day charts.
+- Queue filters, retry controls and removal confirmation.
+- Submission history with response times, HTTP status and URL paths.
+- CLI history inspection and site-specific retention cleanup.
+- Manual URL entry and pasted XML sitemap import.
+- Anonymous key file diagnostics and separate preview and live run timestamps.
+- Configurable overdue queue warnings and local calendar days.
+- English and German backend labels and custom SVG module icon.
+- Tests for history, dashboard data, diagnostics and daylight saving transitions.
