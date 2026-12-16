@@ -49,3 +49,12 @@ jobs:
 
       - name: Test IndexNow submission validation
         run: php Tests/submission.php
+
+      - name: Test submission queue
+        run: php Tests/queue.php
+
+      - name: Test page visibility
+        run: php Tests/visibility.php
+
+      - name: Check extension configuration
+        run: php -l ext_localconf.php

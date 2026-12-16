@@ -18,7 +18,7 @@ IndexPulse is currently under active development.
 The current alpha version provides the configuration foundation,
 automatic key generation and a key verification endpoint.
 
-Manual URL submission is available via CLI. Automatic submission is under development.
+Manual URL submission is available via CLI. Automatic change detection and queue processing are available.
 
 ## Features
 
@@ -35,19 +35,21 @@ Manual URL submission is available via CLI. Automatic submission is under develo
 - URL validation and duplicate removal
 - Configurable HTTP timeout
 - Site-specific dry-run mode
+- Persistent database-backed submission queue
+- Automatic page and content change detection
+- URL slug change detection
+- Previous and current URL tracking
+- Configurable submission delay
+- Duplicate URL prevention
+- Automatic retries and error handling
+- Queue management via CLI
 - English and German translations
 
 ### Planned
 
-- Automatic URL submission
-- Page creation, modification and deletion detection
-- Content element change detection
 - Optional EXT:news integration
 - Multisite and multidomain support
 - Multilingual URL handling
-- Persistent submission queue
-- Duplicate URL prevention
-- Automatic retries and error handling
 - Backend dashboard
 - Submission history
 - XML sitemap submission
@@ -149,3 +151,58 @@ The --dry-run option always takes precedence over the site configuration.
 - URLs containing fragments are rejected.
 - Invalid URLs prevent the entire batch from being submitted.
 - A maximum of 10,000 unique URLs is supported per request.
+
+## Automatic change detection
+
+IndexPulse can automatically detect changes to TYPO3 pages and
+content elements using DataHandler hooks.
+
+Changed URLs are added to a persistent submission queue.
+No external HTTP requests are performed while editors save content.
+
+Enable automatic change detection in your site settings:
+
+    indexPulse.automatic: true
+
+## Submission queue
+
+IndexPulse provides a persistent database-backed submission queue
+with duplicate prevention, delayed processing and retry handling.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| indexPulse.automatic | false | Automatic change detection |
+| indexPulse.queue.enabled | true | Enable submission queue |
+| indexPulse.queue.delay | 300 | Submission delay in seconds |
+| indexPulse.queue.batchSize | 100 | Maximum URLs per batch |
+| indexPulse.queue.maxRetries | 5 | Maximum retry attempts |
+| indexPulse.queue.retryDelay | 900 | Retry delay in seconds |
+
+### Add URLs to the queue
+
+    vendor/bin/typo3 indexpulse:queue:add mysite https://example.com/
+
+### Display queue statistics
+
+    vendor/bin/typo3 indexpulse:queue:status mysite
+
+### Preview pending submissions
+
+    vendor/bin/typo3 indexpulse:queue:process mysite --dry-run
+
+### Process the queue
+
+    vendor/bin/typo3 indexpulse:queue:process mysite
+
+### Cron configuration
+
+Run the queue processor periodically to submit pending URLs.
+
+A five-minute interval is recommended as a starting point.
+
+    */5 * * * * /usr/bin/php /path/to/project/vendor/bin/typo3 indexpulse:queue:process mysite
+
+Replace the PHP executable, project path and site identifier
+with the appropriate values for your installation.
+
+The TYPO3 Scheduler extension is not required.

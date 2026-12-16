@@ -17,3 +17,33 @@ settings:
     category: IndexPulse
     type: int
     default: 10
+  indexPulse.queue.enabled:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:queue.enabled'
+    category: IndexPulse
+    type: bool
+    default: true
+  indexPulse.queue.delay:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:queue.delay'
+    category: IndexPulse
+    type: int
+    default: 300
+  indexPulse.queue.batchSize:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:queue.batchSize'
+    category: IndexPulse
+    type: int
+    default: 100
+  indexPulse.queue.maxRetries:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:queue.maxRetries'
+    category: IndexPulse
+    type: int
+    default: 5
+  indexPulse.queue.retryDelay:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:queue.retryDelay'
+    category: IndexPulse
+    type: int
+    default: 900
+  indexPulse.automatic:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:automatic'
+    category: IndexPulse
+    type: bool
+    default: false

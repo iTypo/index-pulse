@@ -4,5 +4,11 @@
     <unit id="enabled"><segment><source>Enable IndexPulse for this site</source></segment></unit>
     <unit id="dryRun"><segment><source>Test mode (no transmission)</source></segment></unit>
     <unit id="timeout"><segment><source>HTTP timeout in seconds (1–60)</source></segment></unit>
+    <unit id="queue.enabled"><segment><source>Enable queue</source></segment></unit>
+    <unit id="queue.delay"><segment><source>Delay in seconds</source></segment></unit>
+    <unit id="queue.batchSize"><segment><source>URLs per run</source></segment></unit>
+    <unit id="queue.maxRetries"><segment><source>Maximum retries</source></segment></unit>
+    <unit id="queue.retryDelay"><segment><source>Retry delay in seconds</source></segment></unit>
+    <unit id="automatic"><segment><source>Automatically queue page and content changes</source></segment></unit>
   </file>
 </xliff>

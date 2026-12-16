@@ -28,3 +28,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - URL validation and duplicate removal.
 - Structured API response handling.
 - Automated submission validation tests.
+- Persistent database-backed submission queue.
+- Site-specific queue configuration.
+- Automatic duplicate prevention.
+- Configurable submission delay and batch size.
+- Retry handling for temporary submission failures.
+- Processing leases for concurrent queue workers.
+- CLI commands for queue management.
+- Automatic page and content change detection.
+- Detection of URL slug changes.
+- Previous and current URL tracking.
+- Page visibility and access restriction checks.
+- Workspace filtering.
+- Queue and visibility tests.

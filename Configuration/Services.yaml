@@ -6,3 +6,5 @@ services:
     resource: '../Classes/*'
   RS\IndexPulse\Middleware\KeyMiddleware:
     public: true
+  RS\IndexPulse\Hook\ChangeHook:
+    public: true
