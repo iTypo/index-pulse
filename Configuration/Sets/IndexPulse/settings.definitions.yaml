@@ -1,0 +1,9 @@
+categories:
+  IndexPulse:
+    label: IndexPulse
+settings:
+  indexPulse.enabled:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/locallang.xlf:enabled'
+    category: IndexPulse
+    type: bool
+    default: false

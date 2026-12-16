@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+  RS\IndexPulse\:
+    resource: '../Classes/*'
+  RS\IndexPulse\Middleware\KeyMiddleware:
+    public: true

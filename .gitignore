@@ -1,0 +1,45 @@
+# Composer
+/vendor/
+/composer.lock
+/auth.json
+
+# TYPO3
+/var/
+/public/
+/typo3temp/
+/typo3conf/
+/fileadmin/
+/uploads/
+
+# Development
+/.build/
+/.cache/
+/node_modules/
+/coverage/
+
+# Testing
+/.phpunit.cache/
+/.phpunit.result.cache
+/.php-cs-fixer.cache
+
+# IDE
+/.idea/
+/.vscode/
+*.iml
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
