@@ -2,7 +2,7 @@
 
 [![TYPO3](https://img.shields.io/badge/TYPO3-14.3%20LTS-orange.svg)](https://typo3.org/)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-alpha-yellow.svg)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-beta-orange.svg)](CHANGELOG.md)
 [![CI](https://github.com/iTypo/index-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/iTypo/index-pulse/actions)
 
 **Keep search engines informed about your TYPO3 website changes.**
@@ -19,7 +19,7 @@ IndexPulse is currently under active development.
 
 Manual URL submission is available via CLI. Automatic change detection and queue processing are available.
 
-This alpha supports manual submissions and automatic queueing of page
+This beta supports manual submissions and automatic queueing of page
 and content changes. Start with dry-run mode enabled. Before going live,
 review queued URLs and verify that the key file is publicly accessible.
 
@@ -53,12 +53,40 @@ review queued URLs and verify that the key file is publicly accessible.
 - Key file diagnostics and overdue queue warnings
 - Configurable display time zone and localized timestamps
 
+- Guided site setup
+- Optional EXT:news integration
+- News URL preview in the backend and CLI
+
 ### Planned
 
-- Optional EXT:news integration
 - Multisite and multidomain support
 - Multilingual URL handling
 - Optional TYPO3 Scheduler integration
+
+## Installation
+
+### Composer
+
+Once the beta is available on Packagist, install IndexPulse
+from your TYPO3 project root.
+
+    composer require itypo/index-pulse:0.1.0-beta.1
+    vendor/bin/typo3 extension:setup
+    vendor/bin/typo3 cache:flush
+
+### Initial configuration
+
+1. Open the IndexPulse backend module.
+2. Select your website.
+3. Open the Setup tab.
+4. Add the itypo/index-pulse Site Set.
+5. Enable IndexPulse in your site settings.
+6. Keep dry-run mode enabled during initial testing.
+7. Verify the key file using Diagnostics.
+8. Review queued URLs before enabling live submissions.
+
+IndexPulse is disabled by default.
+No external IndexNow submissions occur with the default settings.
 
 ## Requirements
 
@@ -211,6 +239,34 @@ with the appropriate values for your installation.
 
 The TYPO3 Scheduler extension is not required.
 
+## First installation and optional news support
+
+1. Install the extension and run `vendor/bin/typo3 extension:setup` and
+   `vendor/bin/typo3 cache:flush` from the TYPO3 project root.
+2. Open IndexPulse as an administrator. Select your site and open Setup.
+   The checklist reads your settings without changing them.
+3. Add the `itypo/index-pulse` site set to your site dependencies.
+   IndexPulse starts disabled. Dry-run mode is on. Automatic capture
+   and news integration are off. No page IDs are preconfigured.
+4. Enable IndexPulse for this site and keep dry-run mode on. Check
+   `vendor/bin/typo3 indexpulse:status` and verify the key in Diagnostics.
+5. For automatic capture, enable the queue and automatic change tracking.
+   Edit a public page and inspect the queue before scheduling processing.
+
+### Optional EXT:news integration
+
+Skip this section for sites without EXT:news. Configure the news list,
+detail plugin and routing in TYPO3 first. In the site settings, enable
+`indexPulse.news.enabled`, enter comma-separated storage folder IDs in
+`indexPulse.news.storagePids` and set `indexPulse.news.detailPid`.
+Set `indexPulse.news.listPid` for list notifications or disable
+`indexPulse.news.notifyListPage` if you only need detail URLs.
+
+Use the backend preview or replace SITE_ID with your site identifier
+in `vendor/bin/typo3 indexpulse:news:preview SITE_ID`. The preview generates
+URLs locally. Open the links to verify the rendered articles. The preview
+does not enqueue URLs or contact IndexNow.
+
 ## Backend module
 
 Open **Sites → IndexPulse** as a TYPO3 administrator. Select the site
@@ -223,6 +279,7 @@ before adding URLs or changing queue entries.
 | Submission history | Review individual requests, response times, HTTP status and URL paths. |
 | Submit URLs | Enqueue absolute URLs or paste an XML sitemap with a `urlset` root. |
 | Diagnostics | Check the key file and compare the latest preview and live queue runs. |
+| Setup | Check site configuration and preview optional news URLs. |
 
 The queue count is a current snapshot. The other dashboard metrics count
 URL attempts during the selected period, including retries. Each history

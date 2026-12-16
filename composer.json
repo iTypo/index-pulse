@@ -1,10 +1,50 @@
 {
-  "name": "itypo/index-pulse",
-  "description": "IndexPulse – site-aware IndexNow integration for TYPO3",
-  "type": "typo3-cms-extension",
-  "license": "GPL-2.0-or-later",
-  "authors": [{"name": "Roland Spiersch", "homepage": "https://www.spiersch.com"}],
-  "require": {"php": ">=8.2", "typo3/cms-backend": "^14.3", "typo3/cms-core": "^14.3", "typo3/cms-frontend": "^14.3"},
-  "autoload": {"psr-4": {"RS\\IndexPulse\\": "Classes/"}},
-  "extra": {"typo3/cms": {"extension-key": "index_pulse"}}
+    "name": "itypo/index-pulse",
+    "description": "IndexNow integration for TYPO3 with automatic URL submission, persistent queue, backend dashboard and optional EXT:news support.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/iTypo/index-pulse",
+    "keywords": [
+        "typo3",
+        "typo3-cms",
+        "indexnow",
+        "seo",
+        "indexing",
+        "bing",
+        "search-engine",
+        "sitemap",
+        "news",
+        "automation"
+    ],
+    "authors": [
+        {
+            "name": "Roland Spiersch",
+            "homepage": "https://www.spiersch.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/iTypo/index-pulse/issues",
+        "source": "https://github.com/iTypo/index-pulse",
+        "docs": "https://github.com/iTypo/index-pulse#readme"
+    },
+    "require": {
+        "php": ">=8.2",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-frontend": "^14.3"
+    },
+    "suggest": {
+        "georgringer/news": "Automatic submission of news detail and list URLs"
+    },
+    "autoload": {
+        "psr-4": {
+            "RS\\IndexPulse\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "index_pulse"
+        }
+    }
 }

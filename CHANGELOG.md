@@ -7,7 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0-beta.1] - 2026-12-16
+
 ### Added
+
+- Site setup checklist and optional EXT:news URL preview.
+- Automatic capture of news detail and list URLs when configured.
+- Regression tests for site isolation, routing failures and overlapping record changes.
 
 - Initial TYPO3 extension structure.
 - TYPO3 14.3 LTS support.
