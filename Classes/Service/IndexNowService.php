@@ -4,14 +4,19 @@ declare(strict_types=1);
 namespace RS\IndexPulse\Service;
 
 use RS\IndexPulse\Domain\Model\SubmissionResult;
+use RS\IndexPulse\Domain\Repository\SubmissionLog;
 use RS\IndexPulse\SiteKey;
 use TYPO3\CMS\Core\Site\Entity\Site;
 
 final readonly class IndexNowService
 {
-    public function __construct(private SiteKey $keys, private IndexNowClient $client) {}
+    public function __construct(
+        private SiteKey $keys,
+        private IndexNowClient $client,
+        private SubmissionLog $history,
+    ) {}
 
-    public function submit(Site $site, array $urls, bool $dryRun): SubmissionResult
+    public function submit(Site $site, array $urls, bool $dryRun, string $channel = 'manual'): SubmissionResult
     {
         $settings = $site->getSettings();
         if ($settings->get('indexPulse.enabled', false) !== true) {
@@ -33,13 +38,23 @@ final readonly class IndexNowService
         if ($timeout < 1 || $timeout > 60) {
             throw new \InvalidArgumentException('Timeout must be between 1 and 60 seconds.');
         }
-        $status = $this->client->submit([
+        $payload = [
             'host' => $base->getHost(),
             'key' => $key,
             'keyLocation' => $origin . '/' . $key . '.txt',
             'urlList' => $urls,
-        ], $timeout);
-        return new SubmissionResult($urls, $status);
+        ];
+        $start = hrtime(true);
+        $status = 0;
+        try {
+            $status = $this->client->submit($payload, $timeout);
+        } catch (\Exception $exception) {
+            throw new \RuntimeException('IndexNow request failed without an HTTP response.', 0, $exception);
+        } finally {
+            $result = new SubmissionResult($urls, $status);
+            $this->history->record($site->getIdentifier(), $channel, $result, (int)((hrtime(true) - $start) / 1000000));
+        }
+        return $result;
     }
 
     public static function validateUrls(string $origin, array $urls): array

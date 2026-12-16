@@ -1,0 +1,66 @@
+.ip{--edge:color-mix(in srgb,currentColor 16%,transparent);--soft:color-mix(in srgb,currentColor 5%,transparent);--paper:var(--typo3-component-bg,Canvas);max-width:1480px;margin:auto;padding:clamp(8px,2vw,28px);font-size:14px;line-height:1.55}
+.ip header,.ip-axis,.ip dl>div,.ip-buttons,.ip-links,.ip-tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ip header{margin-bottom:14px}.ip h1,.ip h2{margin:0;font-weight:650;letter-spacing:-.02em}.ip h1{font-size:28px}.ip h2{font-size:18px}.ip summary{cursor:pointer}
+.ip-sites{position:relative;max-width:100%;overflow-wrap:anywhere}.ip-sites summary,.ip-sites div{padding:8px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--paper)}.ip-sites div{position:absolute;inset:auto 0 auto auto;z-index:5;min-width:100%;box-shadow:0 6px 24px #0002}.ip-sites a{display:block;padding:7px}
+.ip-tabs,.ip-links,.ip-buttons{justify-content:flex-start}.ip-tabs{gap:20px;border-bottom:1px solid var(--edge);margin:0 0 18px}.ip-tabs a,.ip-links a,.ip-stats a{color:inherit;text-decoration:none}.ip-tabs a{padding:10px 3px;border-bottom:3px solid transparent}.ip-tabs a:hover,.ip-tabs .current{border-color:#ff8700}.ip .current{font-weight:700}.ip-links{gap:5px}.ip-links a{padding:5px 10px;border-radius:4px}.ip-links .current,.ip-links a:hover{background:var(--soft)}
+.ip-stats,.ip-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ip-columns{grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr)}
+.ip-box{background:var(--paper);border:1px solid var(--edge);border-radius:9px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px #00000008;min-width:0}
+.ip-stats .ip-box{display:flex;align-items:center;gap:14px}.ip-stats strong{display:block;font-size:30px;line-height:1.25}.ip-stats i{font:600 26px/46px sans-serif;text-align:center;min-width:46px;color:#3586e8;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:10px}.ip i.ok{color:#159568}.ip i.wait{color:#d7901e}.ip i.bad{color:#da4352}
+.ip-scroll{overflow:auto}.ip table{width:100%;border-collapse:collapse}.ip th,.ip td{padding:10px;border-bottom:1px solid var(--edge);text-align:left;overflow-wrap:anywhere;min-width:85px}.ip th{background:var(--soft)}.ip td:first-child{min-width:160px}.ip dl{margin:8px 0 0}.ip dl>div{border-top:1px solid var(--edge);padding:10px 0}.ip dt{font-weight:400}.ip dd{margin:0;font-weight:600}.ip-tag{white-space:nowrap;padding:3px 9px;border-radius:20px;background:var(--soft);font-size:13px}.ip-tag:before{content:'●';color:#718096;margin-right:6px}.ip-tag.ready:before{color:#159568}.ip-tag.failed:before{color:#da4352}.ip-tag.leased:before{color:#3586e8}
+.ip-empty{text-align:center;padding:40px 0}.ip textarea{margin:12px 0}.ip-chart{height:136px;display:flex;gap:3px;border-bottom:1px solid var(--edge);background:repeating-linear-gradient(0deg,transparent 0 44px,var(--edge) 44px 45px)}.ip-chart div{flex:1;min-width:0}.ip-chart svg{display:block}.ip-axis{font-size:12px}.ip-buttons{min-width:180px}.ip button{white-space:nowrap}
+@media(max-width:1100px){.ip-stats{grid-template-columns:1fr 1fr;row-gap:0}.ip-columns{display:block}}
+@media(max-width:560px){.ip-stats .ip-box{padding:10px;display:block;font-size:12px}.ip-stats i{display:none}.ip-tabs{gap:8px}.ip-box{padding:12px}.ip h1{font-size:24px}}
+
+/* Module controls and compact layout */
+.ip {padding-block: 10px 20px; --ip-accent:#ff8700}
+.ip *, .ip *::before, .ip *::after {box-sizing:border-box}
+.ip > header {margin-bottom:8px}
+.ip h1 {display:flex;align-items:center;gap:8px;font-size:26px}
+.ip h1 img {width:34px;height:34px}
+.ip-tabs {gap:4px 20px;margin-bottom:14px}
+.ip-tabs a {padding-block:8px}
+.ip .ip-notice {display:flex;gap:10px;align-items:center;padding:11px 15px}
+.ip-notice svg {flex:none;width:20px;height:20px}
+.ip .ip-sites summary,.ip .ip-remove summary {list-style:none;display:flex;align-items:center;gap:10px}
+.ip .ip-sites summary::-webkit-details-marker,.ip .ip-remove summary::-webkit-details-marker {display:none}
+.ip .ip-sites summary::after,.ip .ip-remove summary::after {content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0 auto}
+.ip details[open].ip-sites summary::after,.ip details[open].ip-remove summary::after {transform:rotate(225deg);margin-top:3px}
+.ip .ip-sites div {margin-top:5px;width:max-content;max-width:min(420px,85vw);max-height:45vh;overflow:auto;background:var(--typo3-component-bg,Canvas)}
+.ip .ip-sites a:hover {background:var(--soft)}
+.ip .ip-stats i {display:grid;place-items:center;flex:none;height:44px;min-width:44px}
+.ip .ip-stats a {overflow-wrap:anywhere;gap:12px}
+.ip .ip-stats a:hover,.ip .ip-stats a:focus-visible {border-color:var(--ip-accent);box-shadow:0 3px 12px #0001}
+.ip :is(a,summary,button):focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.ip .ip-setting-on::before,.ip .ip-setting-off::before {content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:#159568;border-radius:50%;vertical-align:middle}
+.ip .ip-setting-off::before {background:#8993a2}
+.ip .ip-buttons {gap:10px;justify-content:flex-end;min-width:120px}
+.ip .ip-remove {font-size:13px}
+.ip .ip-remove summary {border:1px solid var(--edge);border-radius:5px;padding:4px 9px;width:fit-content;margin-left:auto}
+.ip .ip-remove[open] {display:grid;gap:7px}
+.ip .ip-remove[open] summary {margin-bottom:6px}
+.ip .ip-remove label {display:block;margin:6px 0}
+.ip .ip-scroll td:nth-child(3) {white-space:nowrap}
+.ip .ip-scroll th:last-child {text-align:end}
+.ip .ip-scroll td:last-child {text-align:end}
+.ip .ip-scroll td details {overflow-wrap:anywhere}
+.ip .ip-hint {margin:10px 0 16px;font-size:13px;max-width:90ch}
+.ip .ip-key {margin:6px 0 12px}
+.ip h2 + form,.ip h2 + p {margin-top:12px}
+.ip .ip-empty {padding:28px 8px;line-height:1.75}
+.ip .ip-empty b {font-size:16px}
+.ip textarea {width:100%;min-height:120px}
+@media (max-width:600px) {
+  .ip .ip-stats i {height:28px;min-width:28px;width:28px;margin-bottom:6px}
+  .ip .ip-stats svg {width:18px;height:18px}
+  .ip .ip-stats {gap:0 8px}
+  .ip .ip-tabs {font-size:13px;gap:0 12px}
+  .ip .ip-sites {width:100%}
+  .ip .ip-sites div {width:100%;max-width:100%}
+}
+
+.ip .ip-checks dd {text-align:end;overflow-wrap:anywhere}
+.ip .ip-checks small {display:block;font-weight:400;font-variant-numeric:tabular-nums}
+.ip .ip-result::before {content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#8190a3}
+.ip .ip-result.ip-green::before {background:#159568}
+.ip .ip-result.ip-red::before {background:#d94453}
+.ip .ip-check-actions {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}

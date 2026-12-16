@@ -47,3 +47,13 @@ settings:
     category: IndexPulse
     type: bool
     default: false
+  indexPulse.timeZone:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/module.xlf:zoneLabel'
+    category: IndexPulse
+    type: string
+    default: ''
+  indexPulse.queue.warnAfterMinutes:
+    label: 'LLL:EXT:index_pulse/Resources/Private/Language/module.xlf:warnLabel'
+    category: IndexPulse
+    type: int
+    default: 15

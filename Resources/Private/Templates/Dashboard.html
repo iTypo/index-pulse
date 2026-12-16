@@ -1,0 +1,103 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:asset.css identifier="indexpulse" href="EXT:index_pulse/Resources/Public/Css/dashboard.css" />
+<div class="ip">
+<header><h1><img src="{f:uri.resource(path:'Icons/Extension.svg', extensionName:'IndexPulse')}" width="38" height="38" alt="" /> IndexPulse</h1>
+<f:if condition="{choices}"><details class="ip-sites"><summary>{id} · {host}</summary><div><f:for each="{choices}" as="choice"><a href="{choice.url}">{choice.label}</a></f:for></div></details></f:if></header>
+<f:if condition="{choices}"><f:then>
+<nav class="ip-tabs"><f:for each="{tabs}" as="item"><a class="{f:if(condition:item.active, then:'current')}" href="{item.url}">{item.label}</a></f:for></nav>
+<f:if condition="!{active}"><p class="alert alert-info">{t.disabled}</p></f:if>
+<f:if condition="{dry}"><p class="alert alert-warning ip-notice"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>{t.test}</span></p></f:if>
+<f:if condition="{zoneError}"><p class="alert alert-warning">{t.invalidZone}</p></f:if>
+<f:if condition="{overdue}"><p class="alert alert-warning">{t.overdueWarning} ({warnAfter} min)</p></f:if>
+<f:if condition="{notice}"><p class="alert alert-info">{notice}</p></f:if>
+<f:if condition="{invalid}"><p class="alert alert-danger">{t.invalid}</p></f:if>
+<f:if condition="{tab} == 'dashboard'">
+<div class="ip-stats">
+<a class="ip-box" href="{queueUrl}"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></i><div>{t.queue}<strong>{queueCount}</strong></div></a>
+<a class="ip-box" href="{historyLinks.received}"><i class="ok"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></i><div>{t.received}<strong>{chart.totals.received}</strong></div></a>
+<a class="ip-box" href="{historyLinks.pending}"><i class="wait"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div>{t.pending}<strong>{chart.totals.pending}</strong></div></a>
+<a class="ip-box" href="{historyLinks.errors}"><i class="bad"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i><div>{t.errors}<strong>{chart.totals.errors}</strong></div></a>
+</div>
+<div class="ip-columns">
+<section class="ip-box"><header><h2>{t.queue}</h2><a href="{queueUrl}">{t.all} →</a></header>
+<f:render section="Queue" arguments="{_all}" /></section>
+<section class="ip-box"><f:render section="Settings" arguments="{_all}" /></section>
+</div>
+<section class="ip-box"><header><h2>{t.history}</h2><div class="ip-links">
+<f:for each="{periods}" as="period"><a class="{f:if(condition:period.active, then:'current')}" href="{period.url}">{period.days} {t.days}</a></f:for></div></header>
+<p>{t.chartNote} · {zoneName}</p>
+<f:if condition="{chart.max}"><f:then>
+<div class="ip-chart">
+<f:for each="{chart.bars}" as="bar"><div title="{bar.date} · {t.received} {bar.received} · {t.pending} {bar.pending} · {t.errors} {bar.errors}">
+<svg width="100%" height="135" viewBox="0 0 10 135" preserveAspectRatio="none" aria-label="{bar.date} {bar.total}">
+<g transform="translate(0 135) scale(1 -1)">
+<rect width="10" height="{bar.receivedHeight}" fill="#159568"/>
+<rect width="10" y="{bar.receivedHeight}" height="{bar.pendingHeight}" fill="#eaa12c"/>
+<rect width="10" y="{bar.receivedHeight + bar.pendingHeight}" height="{bar.errorsHeight}" fill="#da4352"/>
+</g></svg></div></f:for>
+</div>
+<div class="ip-axis"><f:for each="{chart.bars}" as="bar" iteration="loop"><f:if condition="{loop.isFirst} || {loop.isLast}"><span>{bar.date}</span></f:if></f:for></div>
+</f:then><f:else><div class="ip-empty"><b>{t.empty}</b><br/>{t.hint}</div></f:else></f:if>
+</section>
+</f:if>
+<f:if condition="{tab} == 'queue'">
+<section class="ip-box"><header><h2>{t.queue} · {queueCount}</h2><div class="ip-links">
+<f:for each="{filters}" as="item"><a class="{f:if(condition:item.active, then:'current')}" href="{item.url}">{item.label}</a></f:for></div></header>
+<f:render section="Queue" arguments="{_all}" /></section>
+</f:if>
+<f:if condition="{tab} == 'history'">
+<section class="ip-box"><header><h2>{t.history}</h2><div class="ip-links">
+<f:for each="{ranges}" as="item"><a class="{f:if(condition:item.active, then:'current')}" href="{item.url}">{item.label}</a></f:for></div></header>
+<div class="ip-links"><f:for each="{resultFilters}" as="item"><a class="{f:if(condition:item.active, then:'current')}" href="{item.url}">{item.label}</a></f:for></div>
+<p class="ip-hint">{t.batchHint}</p>
+<f:if condition="{rows}"><f:then><div class="ip-scroll"><table><thead><tr><th>{t.timeZone} · {zoneName}</th><th>{t.source}</th><th>{t.status}</th><th>HTTP</th><th>{t.duration}</th><th>{t.paths}</th></tr></thead>
+<tbody><f:for each="{rows}" as="row"><tr><td>{row.date}</td><td>{row.source}</td><td>{row.label}</td><td>{row.http}</td><td>{row.duration_ms} ms</td><td><details><summary>{row.url_count} URLs</summary><p>{row.detail}</p><f:for each="{row.paths}" as="path"><div>{path}</div></f:for></details></td></tr></f:for></tbody></table></div>
+</f:then><f:else><div class="ip-empty"><b>{t.noResults}</b><br/>{t.hint}</div></f:else></f:if></section>
+</f:if>
+<f:if condition="{tab} == 'submit'"><f:if condition="{active}">
+<section class="ip-box"><h2>{t.submit}</h2><form action="{action}" method="post">
+<input type="hidden" name="csrf" value="{token}"/><input type="hidden" name="op" value="add"/>
+<label for="ip-input">{t.input}</label><textarea class="form-control" rows="6" placeholder="{example}" id="ip-input" name="urls" required="required" maxlength="2000000">{input}</textarea>
+<p class="ip-hint">{t.help}</p><button class="btn btn-primary" type="submit">{t.add}</button></form></section>
+</f:if></f:if>
+<f:if condition="{tab} == 'diagnostics'"><div class="ip-columns">
+<section class="ip-box"><h2>{t.diagnostics}</h2><p>{id} · {uri}</p><p>{t.testMode} · <strong>{f:if(condition:dry, then:t.on, else:t.off)}</strong></p>
+<dl class="ip-checks">
+<f:for each="{checks}" as="check">
+<div><dt>{check.title}</dt><dd><span class="ip-result ip-{check.color}">{check.value}</span>
+<f:if condition="{check.date}"><small>{check.date}</small></f:if></dd></div>
+</f:for>
+</dl>
+<f:if condition="{keyUrl}">
+<form method="post" action="{action}" class="ip-check-actions">
+<input type="hidden" name="csrf" value="{token}"/>
+<input type="hidden" name="op" value="check"/>
+<button class="btn btn-primary" type="submit">{t.checkNow}</button>
+<a class="btn btn-default" href="{keyUrl}" target="_blank" rel="noopener noreferrer">{t.key} ↗</a>
+</form>
+<p class="ip-hint">{t.checkNote}</p>
+</f:if>
+<p class="ip-hint">{t.runNote}</p>
+</section><section class="ip-box"><f:render section="Settings" arguments="{_all}" /></section></div></f:if>
+<nav class="ip-links"><f:if condition="{prev}"><a href="{prev}">← {t.previous}</a></f:if><f:if condition="{next}"><a href="{next}">{t.next} →</a></f:if></nav>
+</f:then><f:else>{t.nosite}</f:else></f:if>
+</div></f:section>
+<f:section name="Settings">
+<h2>{t.settings}</h2><dl><f:for each="{options}" as="opt"><div><dt>{opt.label}</dt><dd class="ip-setting-{opt.state}">{opt.value}</dd></div></f:for></dl>
+</f:section>
+<f:section name="Queue">
+<div class="ip-scroll"><table><thead><tr><th>{t.paths}</th><th>{t.status}</th>
+<f:if condition="{tab} == 'queue'"><th>{t.due} ({zoneName})</th><th>{t.attempts}</th><th>HTTP</th><th>{t.actions}</th></f:if></tr></thead>
+<tbody><f:for each="{rows}" as="row"><tr><td>{row.path}</td><td><span class="ip-tag {row.stage}">{row.label}</span></td>
+<f:if condition="{tab} == 'queue'"><td>{row.due}</td><td>{row.attempts}</td><td>{row.http}</td>
+<td><f:if condition="{row.editable}"><form action="{action}" method="post" class="ip-buttons">
+<input type="hidden" name="csrf" value="{token}"/><input type="hidden" name="uid" value="{row.uid}"/><input type="hidden" name="revision" value="{row.revision}"/>
+<f:if condition="{row.canRetry}"><button type="submit" class="btn btn-default btn-sm" name="op" value="retry">{t.retry}</button></f:if>
+<details class="ip-remove"><summary>{t.remove}</summary><label><input type="checkbox" name="confirm" value="1"/> {t.confirm}</label>
+<button type="submit" class="btn btn-danger btn-sm" name="op" value="remove">{t.remove}</button></details>
+</form></f:if></td></f:if></tr></f:for></tbody></table></div>
+<f:if condition="!{rows}"><p class="ip-empty">{t.nositeQueue}</p></f:if>
+</f:section>
+</html>

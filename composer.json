@@ -4,7 +4,7 @@
   "type": "typo3-cms-extension",
   "license": "GPL-2.0-or-later",
   "authors": [{"name": "Roland Spiersch", "homepage": "https://www.spiersch.com"}],
-  "require": {"php": ">=8.2", "typo3/cms-core": "^14.3", "typo3/cms-frontend": "^14.3"},
+  "require": {"php": ">=8.2", "typo3/cms-backend": "^14.3", "typo3/cms-core": "^14.3", "typo3/cms-frontend": "^14.3"},
   "autoload": {"psr-4": {"RS\\IndexPulse\\": "Classes/"}},
   "extra": {"typo3/cms": {"extension-key": "index_pulse"}}
 }

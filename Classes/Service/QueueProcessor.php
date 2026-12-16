@@ -39,7 +39,7 @@ final readonly class QueueProcessor
             return "DRY RUN - includes waiting URLs; queue unchanged\n" . implode("\n", $result->urls);
         }
         try {
-            $result = $this->service->submit($site, $urls, false);
+            $result = $this->service->submit($site, $urls, false, 'queue');
             $code = $result->status ?? 0;
             $message = $result->message();
         } catch (\Exception $exception) {

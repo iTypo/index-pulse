@@ -8,3 +8,5 @@ services:
     public: true
   RS\IndexPulse\Hook\ChangeHook:
     public: true
+  RS\IndexPulse\Controller\DashboardController:
+    public: true

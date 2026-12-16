@@ -1,0 +1,361 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="index_pulse_module">
+    <unit id="mlang_tabs_tab">
+      <segment>
+        <source>IndexPulse</source>
+        <target>IndexPulse</target>
+      </segment>
+    </unit>
+    <unit id="mlang_labels_tabdescr">
+      <segment>
+        <source>Monitor IndexNow notifications</source>
+        <target>IndexNow-Meldungen überwachen</target>
+      </segment>
+    </unit>
+    <unit id="mlang_labels_tablabel">
+      <segment>
+        <source>IndexNow submissions</source>
+        <target>IndexNow-Übermittlungen</target>
+      </segment>
+    </unit>
+    <unit id="dashboard">
+      <segment>
+        <source>Dashboard</source>
+        <target>Dashboard</target>
+      </segment>
+    </unit>
+    <unit id="queue">
+      <segment>
+        <source>Queue</source>
+        <target>Warteschlange</target>
+      </segment>
+    </unit>
+    <unit id="history">
+      <segment>
+        <source>Submission history</source>
+        <target>Übertragungsprotokoll</target>
+      </segment>
+    </unit>
+    <unit id="submit">
+      <segment>
+        <source>Submit URLs</source>
+        <target>Übermittlung</target>
+      </segment>
+    </unit>
+    <unit id="diagnostics">
+      <segment>
+        <source>Diagnostics</source>
+        <target>Diagnose</target>
+      </segment>
+    </unit>
+    <unit id="ready">
+      <segment>
+        <source>Ready</source>
+        <target>Bereit</target>
+      </segment>
+    </unit>
+    <unit id="waiting">
+      <segment>
+        <source>Waiting</source>
+        <target>Wartend</target>
+      </segment>
+    </unit>
+    <unit id="leased">
+      <segment>
+        <source>Reserved</source>
+        <target>Reserviert</target>
+      </segment>
+    </unit>
+    <unit id="failed">
+      <segment>
+        <source>Failed</source>
+        <target>Fehlgeschlagen</target>
+      </segment>
+    </unit>
+    <unit id="received">
+      <segment>
+        <source>Receipt confirmed</source>
+        <target>Empfang bestätigt</target>
+      </segment>
+    </unit>
+    <unit id="pending">
+      <segment>
+        <source>Verification pending</source>
+        <target>Prüfung ausstehend</target>
+      </segment>
+    </unit>
+    <unit id="errors">
+      <segment>
+        <source>Failed attempts</source>
+        <target>Fehlversuche</target>
+      </segment>
+    </unit>
+    <unit id="test">
+      <segment>
+        <source>Test mode active. No URLs will be sent to IndexNow.</source>
+        <target>Testmodus aktiv – Es werden keine URLs an IndexNow gesendet.</target>
+      </segment>
+    </unit>
+    <unit id="all">
+      <segment>
+        <source>Show all</source>
+        <target>Alle anzeigen</target>
+      </segment>
+    </unit>
+    <unit id="status">
+      <segment>
+        <source>Status</source>
+        <target>Status</target>
+      </segment>
+    </unit>
+    <unit id="settings">
+      <segment>
+        <source>Site settings</source>
+        <target>Site-Einstellungen</target>
+      </segment>
+    </unit>
+    <unit id="auto">
+      <segment>
+        <source>Automatic detection</source>
+        <target>Automatische Erfassung</target>
+      </segment>
+    </unit>
+    <unit id="delay">
+      <segment>
+        <source>Delay</source>
+        <target>Verzögerung</target>
+      </segment>
+    </unit>
+    <unit id="size">
+      <segment>
+        <source>URLs per batch</source>
+        <target>URLs pro Durchlauf</target>
+      </segment>
+    </unit>
+    <unit id="retries">
+      <segment>
+        <source>Maximum retries</source>
+        <target>Wiederholungen</target>
+      </segment>
+    </unit>
+    <unit id="key">
+      <segment>
+        <source>Open key file</source>
+        <target>Schlüsseldatei aufrufen</target>
+      </segment>
+    </unit>
+    <unit id="open">
+      <segment>
+        <source>Check that the file contains only its filename without .txt. Opening it here does not verify public access.</source>
+        <target>Der Inhalt muss dem Dateinamen ohne .txt entsprechen. Der Aufruf im Browser bestätigt keine öffentliche Erreichbarkeit.</target>
+      </segment>
+    </unit>
+    <unit id="empty">
+      <segment>
+        <source>No submissions yet</source>
+        <target>Noch keine Übermittlungen</target>
+      </segment>
+    </unit>
+    <unit id="hint">
+      <segment>
+        <source>Test runs do not appear in the history.</source>
+        <target>Testläufe erscheinen nicht im Protokoll.</target>
+      </segment>
+    </unit>
+    <unit id="days">
+      <segment>
+        <source>days</source>
+        <target>Tage</target>
+      </segment>
+    </unit>
+    <unit id="on">
+      <segment>
+        <source>Active</source>
+        <target>Aktiv</target>
+      </segment>
+    </unit>
+    <unit id="off">
+      <segment>
+        <source>Unavailable</source>
+        <target>Inaktiv</target>
+      </segment>
+    </unit>
+    <unit id="next">
+      <segment>
+        <source>Next</source>
+        <target>Weiter</target>
+      </segment>
+    </unit>
+    <unit id="previous">
+      <segment>
+        <source>Previous</source>
+        <target>Zurück</target>
+      </segment>
+    </unit>
+    <unit id="remove">
+      <segment>
+        <source>Remove</source>
+        <target>Entfernen</target>
+      </segment>
+    </unit>
+    <unit id="retry">
+      <segment>
+        <source>Mark as ready</source>
+        <target>Auf bereit setzen</target>
+      </segment>
+    </unit>
+    <unit id="add">
+      <segment>
+        <source>Add to queue</source>
+        <target>Zur Warteschlange hinzufügen</target>
+      </segment>
+    </unit>
+    <unit id="input">
+      <segment>
+        <source>Absolute URLs or XML sitemap (urlset)</source>
+        <target>Absolute URLs oder XML-Sitemap (urlset)</target>
+      </segment>
+    </unit>
+    <unit id="help">
+      <segment>
+        <source>Paste one URL per line or sitemap XML. Only the current site origin is allowed. Up to 10,000 URLs and 2 MB. Queue entries persist when test mode is turned off.</source>
+        <target>Eine URL pro Zeile oder Sitemap-XML einfügen. Nur die aktuelle Site mit gleichem Protokoll und Host. Maximal 10.000 URLs und 2 MB. Einträge bleiben beim Abschalten des Testmodus erhalten.</target>
+      </segment>
+    </unit>
+    <unit id="invalid">
+      <segment>
+        <source>Check the URLs, sitemap or deletion confirmation.</source>
+        <target>Bitte URLs, Sitemap oder Löschbestätigung prüfen.</target>
+      </segment>
+    </unit>
+    <unit id="saved">
+      <segment>
+        <source>Queue updated.</source>
+        <target>Warteschlange aktualisiert.</target>
+      </segment>
+    </unit>
+    <unit id="stale">
+      <segment>
+        <source>Entry changed or already processing. Refresh the list.</source>
+        <target>Eintrag geändert oder bereits in Bearbeitung. Bitte Liste aktualisieren.</target>
+      </segment>
+    </unit>
+    <unit id="confirm">
+      <segment>
+        <source>Confirm removal</source>
+        <target>Entfernen bestätigen</target>
+      </segment>
+    </unit>
+    <unit id="due">
+      <segment>
+        <source>Due</source>
+        <target>Fällig</target>
+      </segment>
+    </unit>
+    <unit id="attempts">
+      <segment>
+        <source>Attempts</source>
+        <target>Versuche</target>
+      </segment>
+    </unit>
+    <unit id="source">
+      <segment>
+        <source>Source</source>
+        <target>Quelle</target>
+      </segment>
+    </unit>
+    <unit id="duration">
+      <segment>
+        <source>Duration</source>
+        <target>Dauer</target>
+      </segment>
+    </unit>
+    <unit id="nosite">
+      <segment>
+        <source>No sites configured.</source>
+        <target>Keine Sites eingerichtet.</target>
+      </segment>
+    </unit>
+    <unit id="enabled">
+      <segment>
+        <source>IndexPulse</source>
+        <target>IndexPulse</target>
+      </segment>
+    </unit>
+    <unit id="paths">
+      <segment>
+        <source>URL paths</source>
+        <target>URL-Pfade</target>
+      </segment>
+    </unit>
+    <unit id="chartNote">
+      <segment>
+        <source>Current queue size. Other figures count URL attempts during the selected period, including retries.</source>
+        <target>Die Warteschlange zeigt den aktuellen Bestand. Die übrigen Werte zählen URL-Übermittlungen im Zeitraum einschließlich Wiederholungen.</target>
+      </segment>
+    </unit>
+    <unit id="manual">
+      <segment>
+        <source>Manual</source>
+        <target>Manuell</target>
+      </segment>
+    </unit>
+    <unit id="disabled">
+      <segment>
+        <source>IndexPulse or the queue is disabled for this site.</source>
+        <target>IndexPulse oder die Warteschlange ist für diese Site deaktiviert.</target>
+      </segment>
+    </unit>
+    <unit id="nositeQueue">
+      <segment>
+        <source>No matching entries.</source>
+        <target>Keine passenden Einträge.</target>
+      </segment>
+    </unit>
+    <unit id="queueEnabled">
+      <segment>
+        <source>Queue</source>
+        <target>Warteschlange</target>
+      </segment>
+    </unit>
+    <unit id="minute"><segment><source>minute</source><target>Minute</target></segment></unit>
+    <unit id="minutes"><segment><source>minutes</source><target>Minuten</target></segment></unit>
+    <unit id="actions"><segment><source>Actions</source><target>Aktionen</target></segment></unit>
+    <unit id="noResponse"><segment><source>No response</source><target>Keine Antwort</target></segment></unit>
+    <unit id="noResults"><segment><source>No submissions match the selected filters.</source><target>Keine Übermittlungen für die gewählten Filter.</target></segment></unit>
+    <unit id="allTime"><segment><source>All time</source><target>Gesamter Zeitraum</target></segment></unit>
+    <unit id="batchHint"><segment><source>One row per request. Dashboard totals count URLs.</source><target>Eine Zeile pro Anfrage. Das Dashboard zählt die darin enthaltenen URLs.</target></segment></unit>
+    <unit id="testMode"><segment><source>Test mode</source><target>Testmodus</target></segment></unit>
+    <unit id="keyGenerated"><segment><source>Key and site base</source><target>Schlüssel und Site-Basis</target></segment></unit>
+    <unit id="keyReady"><segment><source>Ready</source><target>Bereit</target></segment></unit>
+    <unit id="notAvailable"><segment><source>Disabled or invalid site base</source><target>Deaktiviert oder ungültige Site-Basis</target></segment></unit>
+    <unit id="anonymous"><segment><source>Anonymous key request</source><target>Abruf ohne Anmeldung</target></segment></unit>
+    <unit id="validKey"><segment><source>Key matches</source><target>Schlüssel stimmt überein</target></segment></unit>
+    <unit id="mismatch"><segment><source>Unexpected file content</source><target>Dateiinhalt stimmt nicht überein</target></segment></unit>
+    <unit id="protectedKey"><segment><source>Access restricted</source><target>Zugriff geschützt</target></segment></unit>
+    <unit id="missingFile"><segment><source>File not found</source><target>Datei nicht gefunden</target></segment></unit>
+    <unit id="redirected"><segment><source>Redirect detected</source><target>Weiterleitung erkannt</target></segment></unit>
+    <unit id="unreachable"><segment><source>Connection failed</source><target>Verbindung fehlgeschlagen</target></segment></unit>
+    <unit id="requestFailed"><segment><source>Request failed</source><target>Abruf fehlgeschlagen</target></segment></unit>
+    <unit id="noClient"><segment><source>PHP cURL or DNS support missing</source><target>PHP-cURL oder DNS-Funktion fehlt</target></segment></unit>
+    <unit id="unsupportedHost"><segment><source>Unsupported hostname</source><target>Hostname nicht unterstützt</target></segment></unit>
+    <unit id="noAddress"><segment><source>No public IP resolved</source><target>Keine öffentliche IP ermittelt</target></segment></unit>
+    <unit id="notChecked"><segment><source>Not checked yet</source><target>Noch nicht geprüft</target></segment></unit>
+    <unit id="checkNow"><segment><source>Check key file</source><target>Schlüsseldatei prüfen</target></segment></unit>
+    <unit id="checkNote"><segment><source>The TYPO3 server requests the file without credentials. This does not confirm access from IndexNow.</source><target>Der TYPO3-Server ruft die Datei ohne Zugangsdaten ab. Ob IndexNow sie erreicht, bleibt offen.</target></segment></unit>
+    <unit id="previewRun"><segment><source>Last queue preview</source><target>Letzter Testlauf der Warteschlange</target></segment></unit>
+    <unit id="liveRun"><segment><source>Last live queue run</source><target>Letzter Live-Durchlauf</target></segment></unit>
+    <unit id="completed"><segment><source>Completed</source><target>Abgeschlossen</target></segment></unit>
+    <unit id="runFailed"><segment><source>Failed</source><target>Fehlgeschlagen</target></segment></unit>
+    <unit id="noRun"><segment><source>No run recorded</source><target>Noch kein Lauf erfasst</target></segment></unit>
+    <unit id="runNote"><segment><source>Times reflect queue command completion, including manual runs and empty batches.</source><target>Die Zeiten zeigen das Ende des Queue-Befehls, auch bei manuellem Aufruf oder leerer Warteschlange.</target></segment></unit>
+    <unit id="dateFormat"><segment><source>Y-m-d H:i:s</source><target>d.m.Y, H:i:s \U\h\r</target></segment></unit>
+    <unit id="dueFormat"><segment><source>Y-m-d H:i</source><target>d.m.Y, H:i \U\h\r</target></segment></unit>
+    <unit id="timeZone"><segment><source>Time zone</source><target>Zeitzone</target></segment></unit>
+    <unit id="zoneLabel"><segment><source>Backend time zone (e.g. Europe/Berlin, blank for system default)</source><target>Backend-Zeitzone (z. B. Europe/Berlin, leer für Systemzeit)</target></segment></unit>
+    <unit id="warnLabel"><segment><source>Queue warning threshold in minutes (0 disables)</source><target>Warnschwelle für Warteschlange in Minuten (0 deaktiviert)</target></segment></unit>
+    <unit id="invalidZone"><segment><source>Invalid time zone. Showing UTC.</source><target>Ungültige Zeitzone. Anzeige in UTC.</target></segment></unit>
+    <unit id="overdueWarning"><segment><source>URLs overdue and no recent live run. Check the scheduled task. Threshold</source><target>URLs sind überfällig und kein aktueller Live-Durchlauf wurde erfasst. Bitte Cronjob prüfen. Warnschwelle</target></segment></unit>
+  </file>
+</xliff>
